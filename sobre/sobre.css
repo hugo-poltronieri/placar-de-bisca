@@ -1,0 +1,56 @@
+@font-face { font-family: 'Besley'; src: url('fonts/besley-latin-wght-normal.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('fonts/figtree-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+:root { --deep: #0a3a24; --cream: #fbf7ea; --soft: #b5cfbf; --ivory: #fffdf6; --ink: #17211c; --ink-soft: #55605a; --gold: #ffc72e; --slab: 'Besley', 'Rockwell', Georgia, serif; }
+* { box-sizing: border-box; margin: 0; }
+body { background: radial-gradient(90rem 50rem at 50% 8rem, #1a7348, #0f5132 45%, var(--deep)) var(--deep) no-repeat; color: var(--cream); font: 500 1.06rem/1.6 'Figtree', system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.card :focus-visible { outline-color: var(--ink); }
+
+.hero { display: grid; justify-items: center; gap: 20px; max-width: 960px; margin: 0 auto; padding: 44px 20px 28px; text-align: center; }
+.hero .logo { width: 148px; height: 148px; filter: drop-shadow(0 12px 18px rgb(3 22 14 / .55)); }
+h1 { color: var(--gold); font: 900 clamp(2.3rem, 9.5vw, 4rem)/1.02 var(--slab); letter-spacing: -.025em; }
+.lead { max-width: 34ch; margin: 14px auto 0; font-size: 1.2rem; line-height: 1.45; text-wrap: balance; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 26px; }
+.btn { display: inline-grid; place-items: center; min-height: 54px; padding: 8px 26px; border-radius: 14px; font: inherit; font-size: 1.08rem; font-weight: 800; text-decoration: none; cursor: pointer; }
+.gold { background: linear-gradient(#ffd65c, var(--gold)); color: #2b1d00; box-shadow: inset 0 1px rgb(255 255 255 / .45), 0 4px 0 #a96f00, 0 12px 18px -8px rgb(3 22 14 / .7); }
+.gold:active { transform: translateY(3px); box-shadow: 0 1px 0 #a96f00; }
+.ghost { border: 1px solid rgb(255 255 255 / .28); background: rgb(4 32 20 / .35); color: var(--cream); font-weight: 700; }
+.note { min-height: 1.6em; margin-top: 12px; color: var(--soft); overflow-wrap: anywhere; }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 960px; margin: 0 auto; padding: 0 16px 64px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid rgb(255 255 255 / .16); }
+.facts div { padding: 14px 8px; text-align: center; }
+.facts dt { color: var(--soft); font-size: .9rem; }
+.facts dd { font: 800 1.15rem/1.3 var(--slab); }
+
+.shots { display: flex; gap: 16px; margin: 0 -16px; padding: 8px 16px 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 16px; }
+.shots figure { flex: 0 0 min(62vw, 230px); scroll-snap-align: start; }
+.shots img { display: block; width: 100%; height: auto; border: 5px solid #06281a; border-radius: 26px; box-shadow: 0 16px 26px -10px rgb(3 22 14 / .8); }
+.shots figcaption { margin-top: 12px; font-weight: 700; text-align: center; }
+
+.card { padding: 26px 22px; border-radius: 22px; background: var(--ivory); color: var(--ink); box-shadow: 0 10px 24px -8px rgb(3 22 14 / .55); }
+.card h2 { font: 800 1.6rem/1.2 var(--slab); letter-spacing: -.015em; }
+.card h3 { margin-top: 20px; font-size: 1.1rem; font-weight: 800; }
+.card p, .card ul, .card ol { max-width: 68ch; margin-top: 10px; text-wrap: pretty; }
+.card h3 + p, .card h3 + ol { margin-top: 4px; }
+.card ol { padding-left: 1.3em; }
+.card ol li::marker { font: 800 1em var(--slab); }
+.ticks { padding: 0; list-style: none; }
+.ticks li { position: relative; padding: 4px 0 4px 30px; }
+.ticks li::before { content: ''; position: absolute; left: 4px; top: .75em; width: 13px; height: 7px; border: solid #0f7a48; border-width: 0 0 3px 3px; rotate: -45deg; }
+.small { color: var(--ink-soft); font-size: .95rem; }
+.end { margin-top: 12px; text-align: center; }
+
+@media (min-width: 760px) {
+  .hero { grid-template-columns: auto 1fr; justify-items: start; gap: 44px; padding: 72px 20px 36px; text-align: left; }
+  .hero .logo { width: 240px; height: 240px; }
+  .lead { margin-inline: 0; }
+  .actions { justify-content: flex-start; }
+  .facts { grid-template-columns: repeat(4, 1fr); }
+  .shots { gap: 14px; margin: 0; padding-inline: 0; }
+  .shots figure { flex: 1 1 0; min-width: 0; }
+  .shots img { border-radius: 22px; }
+  .card { padding: 36px 40px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+}
